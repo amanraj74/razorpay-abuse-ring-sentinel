@@ -1,0 +1,1 @@
+"""Synthetic data generation, schema, and loading."""

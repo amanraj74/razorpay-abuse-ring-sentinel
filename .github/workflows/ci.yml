@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint (ruff + black check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check src tests pipelines dashboard
+      - run: black --check src tests pipelines dashboard
+
+  type-check:
+    name: Type check (mypy --strict)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: mypy src
+
+  test:
+    name: Tests (pytest)
+    runs-on: ubuntu-latest
+    needs: [lint, type-check]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q --cov=src --cov-fail-under=80 --cov-report=xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-report
+          path: coverage.xml
+
+  ablation:
+    name: Ablation study
+    runs-on: ubuntu-latest
+    needs: [test]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pipelines.generate_data --n-transactions 5000 --n-rings 7 --output-dir data/raw/
+      - run: python -m pipelines.build_graph --input data/raw/transactions.csv --output-dir data/processed/
+      - run: python -m pipelines.run_evaluation --ablation --output docs/ablation.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ablation-report
+          path: docs/ablation.md
+
+  bias-audit:
+    name: Bias audit
+    runs-on: ubuntu-latest
+    needs: [test]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pipelines.generate_data --n-transactions 5000 --n-rings 7 --output-dir data/raw/
+      - run: python -m src.audit.bias --output docs/bias_audit.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bias-report
+          path: docs/bias_audit.md
+
+  docker-build:
+    name: Docker build
+    runs-on: ubuntu-latest
+    needs: [test, ablation, bias-audit]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t abuse-ring-sentinel:api-${{ github.sha }} -f docker/api/Dockerfile .
+      - run: docker build -t abuse-ring-sentinel:dashboard-${{ github.sha }} -f docker/dashboard/Dockerfile .

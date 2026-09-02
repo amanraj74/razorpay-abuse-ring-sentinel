@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abuse-ring-sentinel"
+version = "0.1.0"
+description = "Graph-intelligence fraud ring detection for Indian payment ecosystems"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Abuse-Ring Sentinel Authors" }
+]
+keywords = ["fraud-detection", "graph-ml", "razorpay", "lightgbm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "pipelines*"]
+exclude = ["tests*", "dashboard*", "notebooks*", "docs*", "data*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "PL"]
+ignore = ["PLR0913", "PLR2004", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["N802", "N803", "PLR2004"]
+"notebooks/*" = ["N802", "N803"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+warn_return_any = true
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = [
+    "faker.*",
+    "networkx.*",
+    "community.*",
+    "lightgbm.*",
+    "shap.*",
+    "dice_ml.*",
+    "pyvis.*",
+    "streamlit.*",
+    "streamlit_agraph.*",
+    "plotly.*",
+    "imblearn.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--cov=src",
+    "--cov-report=term-missing",
+    "--cov-fail-under=80",
+]
+asyncio_mode = "auto"
+markers = [
+    "slow: marks tests as slow (deselect with -m 'not slow')",
+    "integration: marks tests as integration tests",
+    "adversarial: marks tests as adversarial robustness tests",
+    "bias: marks tests as bias audit tests",
+    "performance: marks tests as performance budget tests",
+]

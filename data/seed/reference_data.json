@@ -1,0 +1,49 @@
+{
+  "burner_domains": [
+    "tempmail.xyz",
+    "guerrillamail.com",
+    "mailinator.com",
+    "yopmail.com",
+    "throwaway.email",
+    "trashmail.com",
+    "temp-mail.org",
+    "getnada.com",
+    "dispostable.com",
+    "fakeinbox.com",
+    "sharklasers.com",
+    "maildrop.cc",
+    "tempinbox.com",
+    "mailcatch.com",
+    "mintemail.com"
+  ],
+  "legitimate_domains": [
+    "gmail.com",
+    "yahoo.com",
+    "outlook.com",
+    "hotmail.com",
+    "rediffmail.com",
+    "protonmail.com",
+    "icloud.com",
+    "aol.com",
+    "zoho.com"
+  ],
+  "known_bad_ip_subnets": [
+    "103.45.12.0/24",
+    "45.32.18.0/24",
+    "185.220.101.0/24",
+    "198.51.100.0/24"
+  ],
+  "payment_methods": [
+    {"name": "UPI", "weight": 40},
+    {"name": "CARD", "weight": 25},
+    {"name": "NETBANKING", "weight": 15},
+    {"name": "COD", "weight": 12},
+    {"name": "WALLET", "weight": 8}
+  ],
+  "statuses": [
+    {"name": "SUCCESS", "weight": 82},
+    {"name": "FAILED", "weight": 10},
+    {"name": "PENDING", "weight": 5},
+    {"name": "REFUNDED", "weight": 3}
+  ]
+}

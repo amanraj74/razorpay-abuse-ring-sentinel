@@ -1,0 +1,159 @@
+[
+  {
+    "ring_id": "DETECTED-0688",
+    "status": "HIGH_RISK",
+    "risk_score": 1.0,
+    "member_customer_ids": [
+      "CUST-RING001-VELO-000",
+      "CUST-RING001-VELO-001",
+      "CUST-RING001-VELO-002",
+      "CUST-RING001-VELO-003",
+      "CUST-RING001-VELO-004",
+      "CUST-RING001-VELO-005"
+    ],
+    "device_sharing_ratio": 1.0,
+    "sub_threshold_ratio": 1.0,
+    "member_nodes": [
+      "customer:CUST-RING001-VELO-000",
+      "customer:CUST-RING001-VELO-004",
+      "customer:CUST-RING001-VELO-003",
+      "customer:CUST-RING001-VELO-001",
+      "customer:CUST-RING001-VELO-005",
+      "customer:CUST-RING001-VELO-002"
+    ]
+  },
+  {
+    "ring_id": "DETECTED-0056",
+    "status": "SUSPICIOUS",
+    "risk_score": 0.5277777777777778,
+    "member_customer_ids": [
+      "CUST-RING004-COD_-000",
+      "CUST-RING004-COD_-001",
+      "CUST-RING004-COD_-002",
+      "CUST-RING004-COD_-003",
+      "CUST-RING004-COD_-004",
+      "CUST-RING004-COD_-005",
+      "CUST-RING004-COD_-006",
+      "CUST-RING004-COD_-007",
+      "CUST-RING004-COD_-008"
+    ],
+    "device_sharing_ratio": 1.0,
+    "sub_threshold_ratio": 0.05555555555555555,
+    "member_nodes": [
+      "customer:CUST-RING004-COD_-008",
+      "customer:CUST-RING004-COD_-004",
+      "customer:CUST-RING004-COD_-000",
+      "customer:CUST-RING004-COD_-003",
+      "customer:CUST-RING004-COD_-007",
+      "customer:CUST-RING004-COD_-001",
+      "customer:CUST-RING004-COD_-005",
+      "customer:CUST-RING004-COD_-006",
+      "customer:CUST-RING004-COD_-002"
+    ]
+  },
+  {
+    "ring_id": "DETECTED-0190",
+    "status": "SUSPICIOUS",
+    "risk_score": 0.5,
+    "member_customer_ids": [
+      "CUST-RING005-STEA-000",
+      "CUST-RING005-STEA-001",
+      "CUST-RING005-STEA-002",
+      "CUST-RING005-STEA-003",
+      "CUST-RING005-STEA-004"
+    ],
+    "device_sharing_ratio": 1.0,
+    "sub_threshold_ratio": 0.0,
+    "member_nodes": [
+      "customer:CUST-RING005-STEA-002",
+      "customer:CUST-RING005-STEA-000",
+      "customer:CUST-RING005-STEA-003",
+      "customer:CUST-RING005-STEA-001",
+      "customer:CUST-RING005-STEA-004"
+    ]
+  },
+  {
+    "ring_id": "DETECTED-0204",
+    "status": "SUSPICIOUS",
+    "risk_score": 0.5,
+    "member_customer_ids": [
+      "CUST-RING007-ACCO-000",
+      "CUST-RING007-ACCO-001",
+      "CUST-RING007-ACCO-002",
+      "CUST-RING007-ACCO-003",
+      "CUST-RING007-ACCO-004"
+    ],
+    "device_sharing_ratio": 1.0,
+    "sub_threshold_ratio": 0.0,
+    "member_nodes": [
+      "customer:CUST-RING007-ACCO-000",
+      "customer:CUST-RING007-ACCO-001",
+      "customer:CUST-RING007-ACCO-004",
+      "customer:CUST-RING007-ACCO-002",
+      "customer:CUST-RING007-ACCO-003"
+    ]
+  },
+  {
+    "ring_id": "DETECTED-0426",
+    "status": "SUSPICIOUS",
+    "risk_score": 0.5,
+    "member_customer_ids": [
+      "CUST-RING002-MULE-000",
+      "CUST-RING002-MULE-001",
+      "CUST-RING002-MULE-002",
+      "CUST-RING002-MULE-003",
+      "CUST-RING002-MULE-004"
+    ],
+    "device_sharing_ratio": 1.0,
+    "sub_threshold_ratio": 0.0,
+    "member_nodes": [
+      "customer:CUST-RING002-MULE-002",
+      "customer:CUST-RING002-MULE-001",
+      "customer:CUST-RING002-MULE-003",
+      "customer:CUST-RING002-MULE-004",
+      "customer:CUST-RING002-MULE-000"
+    ]
+  },
+  {
+    "ring_id": "DETECTED-1105",
+    "status": "SUSPICIOUS",
+    "risk_score": 0.5,
+    "member_customer_ids": [
+      "CUST-RING003-DIST-000",
+      "CUST-RING003-DIST-001",
+      "CUST-RING003-DIST-002",
+      "CUST-RING003-DIST-003",
+      "CUST-RING003-DIST-004"
+    ],
+    "device_sharing_ratio": 1.0,
+    "sub_threshold_ratio": 0.0,
+    "member_nodes": [
+      "customer:CUST-RING003-DIST-002",
+      "customer:CUST-RING003-DIST-001",
+      "customer:CUST-RING003-DIST-000",
+      "customer:CUST-RING003-DIST-003",
+      "customer:CUST-RING003-DIST-004"
+    ]
+  },
+  {
+    "ring_id": "DETECTED-1363",
+    "status": "SUSPICIOUS",
+    "risk_score": 0.4,
+    "member_customer_ids": [
+      "CUST-02223",
+      "CUST-RING006-POLY-000",
+      "CUST-RING006-POLY-001",
+      "CUST-RING006-POLY-002",
+      "CUST-RING006-POLY-003"
+    ],
+    "device_sharing_ratio": 0.8,
+    "sub_threshold_ratio": 0.0,
+    "member_nodes": [
+      "customer:CUST-RING006-POLY-000",
+      "customer:CUST-RING006-POLY-003",
+      "customer:CUST-RING006-POLY-001",
+      "customer:CUST-02223",
+      "customer:CUST-RING006-POLY-002"
+    ]
+  }
+]
