@@ -112,12 +112,20 @@ class ScoringEngine:
         """Score a single transaction. Returns risk score, decision, and explanation."""
         cust_ring_lookup = self.cust_ring
 
+        raw_ts = transaction.get("timestamp")
+        if raw_ts is None or pd.isna(raw_ts) or raw_ts == "":
+            ts = pd.Timestamp(datetime.utcnow().isoformat())
+        else:
+            ts = pd.Timestamp(raw_ts)
+            if pd.isna(ts):
+                ts = pd.Timestamp(datetime.utcnow().isoformat())
+
         txn_df = pd.DataFrame([{
             "transaction_id": transaction["transaction_id"],
             "customer_id": transaction["customer_id"],
             "merchant_id": transaction["merchant_id"],
             "amount": float(transaction["amount"]),
-            "timestamp": pd.Timestamp(transaction.get("timestamp", datetime.utcnow().isoformat())),
+            "timestamp": ts,
             "payment_method": transaction["payment_method"],
             "status": transaction.get("status", "SUCCESS"),
             "device_id": transaction["device_id"],

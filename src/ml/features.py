@@ -142,6 +142,17 @@ def transactions_columns() -> list[str]:
     ]
 
 
+def _safe_timestamp_part(ts: object, attr: str, default: int) -> int:
+    """Safely extract an integer time field (e.g. hour or weekday) from a timestamp."""
+    if ts is None or pd.isna(ts):
+        return default
+    raw = getattr(ts, attr, None)
+    val = raw() if callable(raw) else raw
+    if val is None or pd.isna(val):
+        return default
+    return int(val)
+
+
 def _compute_behavioural_features(
     row: pd.Series,
     history_before: pd.DataFrame,
@@ -171,7 +182,8 @@ def _compute_behavioural_features(
         mode_hour = int(last_30d["timestamp"].dt.hour.mode().iloc[0])
     else:
         mode_hour = None
-    hour_anomaly = _hour_anomaly(int(current_time.hour), mode_hour)
+    curr_hour = _safe_timestamp_part(current_time, "hour", default=12)
+    hour_anomaly = _hour_anomaly(curr_hour, mode_hour)
 
     return {
         "customer_tx_count_7d": float(tx_count_7d),
@@ -187,8 +199,9 @@ def _compute_behavioural_features(
 
 def _compute_transaction_features(row: pd.Series) -> dict[str, float]:
     amount = float(row["amount"])
-    hour = int(row["timestamp"].hour)
-    weekday = int(row["timestamp"].weekday())
+    ts = row.get("timestamp")
+    hour = _safe_timestamp_part(ts, "hour", default=12)
+    weekday = _safe_timestamp_part(ts, "weekday", default=0)
     payment_method = str(row["payment_method"])
     payment_encoded = PAYMENT_METHOD_ENCODING.get(payment_method, -1)
     return {

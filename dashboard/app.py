@@ -14,12 +14,23 @@ Run:  streamlit run dashboard/app.py --server.port 8501
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+# Ensure workspace project root is first in sys.path
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+if "src" in sys.modules and not (
+    getattr(sys.modules["src"], "__file__", None) or ""
+).startswith(str(PROJECT_ROOT)):
+    del sys.modules["src"]
+
 import streamlit as st
 
 
 st.set_page_config(
     page_title="Abuse-Ring Sentinel",
-    page_icon=None,
     layout="wide",
     initial_sidebar_state="expanded",
 )

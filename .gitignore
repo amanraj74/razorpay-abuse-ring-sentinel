@@ -44,7 +44,7 @@ logs/
 # Local development artifacts (kept locally, NOT pushed to public repo)
 # ============================================================================
 
-# Personal build notes and scratch — kept locally for the author only
+# Personal build notes, study guides, and PDF generators — kept locally only
 AGENT.md
 HANDOFF.md
 PITCH_SCRIPT.md
@@ -53,6 +53,17 @@ CHANGELOG.md
 PROJECT_STATUS.md
 product.md
 "Blueprint Razorpay AI Buildathon AI Risk Manager.md"
+BUILDATHON_INTERVIEW_GUIDE.md
+DEEP_DIVE_SYSTEM_GUIDE.md
+HINGLISH_INTERVIEW_GUIDE.md
+MASTER_DEMO_AND_AI_COPILOT_GUIDE.md
+PROJECT_OVERVIEW.md
+Abuse_Ring_Sentinel_Verified_Technical_Interview_Dossier.md
+*.pdf
+*.html
+scripts/build_*.py
+scripts/generate_*.py
+scripts/dossier_builder/
 
 # Personal debug and scratch scripts
 scripts/debug_*.py

@@ -1,14 +1,20 @@
 """Page 5 — Audit Trail. Hash-chained log + integrity verification."""
 
-import json
 import sqlite3
+import sys
 from pathlib import Path
+
+# Ensure workspace project root is first in sys.path
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+if "src" in sys.modules and not (
+    getattr(sys.modules["src"], "__file__", None) or ""
+).startswith(str(PROJECT_ROOT)):
+    del sys.modules["src"]
 
 import pandas as pd
 import streamlit as st
-
-
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 def _get_conn():
@@ -18,6 +24,40 @@ def _get_conn():
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
     return conn
+
+
+def _verify_chain_via_sqlite(conn) -> tuple[bool, int, int | None]:
+    """Verify the hash chain using the EXACT same serialization the
+    AuditLogger uses on the write path. Single source of truth.
+    """
+    import hashlib
+    import json
+
+    from src.audit.logger import GENESIS_HASH
+
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM audit_logs ORDER BY id ASC")
+    rows = cur.fetchall()
+
+    prev = GENESIS_HASH
+    n = 0
+    for r in rows:
+        n += 1
+        if r["previous_log_hash"] != prev:
+            return False, n, r["id"]
+        # MUST mirror the logger's write path: pre-stringify every value
+        # so None -> "None" (string), float -> "0.85" (string), list -> "[{...}]"
+        # then json.dumps serializes those strings deterministically.
+        entry = {k: v for k, v in dict(r).items() if k not in ("content_hash", "previous_log_hash", "id")}
+        entry_serializable = {
+            k: (str(v) if v is not None else "None") for k, v in entry.items()
+        }
+        content = json.dumps(entry_serializable, sort_keys=True)
+        recomputed = hashlib.sha256(content.encode("utf-8")).hexdigest()
+        if recomputed != r["content_hash"]:
+            return False, n, r["id"]
+        prev = r["content_hash"]
+    return True, n, None
 
 
 def main() -> None:
@@ -60,43 +100,22 @@ def main() -> None:
     if df.empty:
         st.info("No audit entries match the filters.")
     else:
-        st.dataframe(df[["id", "timestamp", "event_type", "transaction_id", "ring_id",
-                          "decision", "risk_score", "confidence", "requires_human_review",
-                          "model_version", "content_hash"]],
-                      use_container_width=True)
+        st.dataframe(
+            df[["id", "timestamp", "event_type", "transaction_id", "ring_id",
+                "decision", "risk_score", "confidence", "requires_human_review",
+                "model_version", "content_hash"]],
+            use_container_width=True,
+        )
 
     st.markdown("---")
     st.subheader("Chain integrity check")
     if st.button("Verify hash chain"):
-        import hashlib
-        cur = conn.cursor()
-        cur.execute("SELECT * FROM audit_logs ORDER BY id ASC")
-        rows = cur.fetchall()
-
-        prev = "GENESIS"
-        valid = True
-        broken_at = None
-        n = 0
-        for r in rows:
-            n += 1
-            if r["previous_log_hash"] != prev:
-                valid = False
-                broken_at = r["id"]
-                break
-            content = json.dumps(
-                {k: v for k, v in dict(r).items() if k not in ("content_hash", "previous_log_hash", "id")},
-                sort_keys=True, default=str,
-            )
-            recomputed = hashlib.sha256(content.encode("utf-8")).hexdigest()
-            if recomputed != r["content_hash"]:
-                valid = False
-                broken_at = r["id"]
-                break
-            prev = r["content_hash"]
+        valid, n, broken_at = _verify_chain_via_sqlite(conn)
         if valid:
             st.success(f"Chain valid across {n} entries.")
+            st.balloons()
         else:
-            st.error(f"Chain broken at entry id={broken_at}")
+            st.error(f"Chain broken at entry id={broken_at} (checked {n} entries).")
 
 
 if __name__ == "__main__":

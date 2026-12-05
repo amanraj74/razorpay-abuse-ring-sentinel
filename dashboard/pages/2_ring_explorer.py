@@ -13,14 +13,23 @@ Detection status per ring:
 """
 
 import json
+import sys
 from pathlib import Path
+
+# Ensure workspace project root is first in sys.path to avoid site-packages collision
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+if "src" in sys.modules and not (
+    getattr(sys.modules["src"], "__file__", None) or ""
+).startswith(str(PROJECT_ROOT)):
+    del sys.modules["src"]
 
 import numpy as np
 import pandas as pd
 import streamlit as st
 
-
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+from src.ml.features import FEATURE_NAMES
 
 
 @st.cache_data

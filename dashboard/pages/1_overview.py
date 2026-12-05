@@ -1,14 +1,21 @@
 """Page 1 — Overview. Headline KPIs + risk timeline + recent alerts."""
 
 import json
+import sys
 from datetime import datetime
 from pathlib import Path
 
+# Ensure workspace project root is first in sys.path
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+if "src" in sys.modules and not (
+    getattr(sys.modules["src"], "__file__", None) or ""
+).startswith(str(PROJECT_ROOT)):
+    del sys.modules["src"]
+
 import pandas as pd
 import streamlit as st
-
-
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 @st.cache_data
